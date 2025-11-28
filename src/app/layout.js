@@ -1,7 +1,12 @@
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
-import Header from "@/components/header";
 
+import ConvexClientProvider from "./ConvexClientProvider";
+import { ClerkProvider } from "@clerk/nextjs";
+import Header from "@/components/header";
+import { dark } from "@clerk/themes";
+// import {ConvexClientProvider} from "./ConvexClientProvider"
+ 
 export const metadata = {
   title: "Spott",
   description: "Discover and create amazing events",
@@ -18,7 +23,14 @@ export default function RootLayout({ children }) {
           disableTransitionOnChange
         >
 
-              
+            <ClerkProvider 
+               appearance={{
+        theme: dark,
+      }}>
+
+          <ConvexClientProvider>
+
+                          
              {/* Header */}
              <Header />
 
@@ -40,6 +52,8 @@ export default function RootLayout({ children }) {
             </footer>
 
           </main>
+          </ConvexClientProvider>
+            </ClerkProvider>
         </ThemeProvider>
       </body>
     </html>
